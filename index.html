@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Речник на рими</title>
+  <meta name="description" content="Најдете македонски зборови што завршуваат на исти букви.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Речник на рими</h1>
+    <p class="lead">Внесете збор или завршеток и ќе ги добиете сите зборови што завршуваат така.</p>
+
+    <form id="form" role="search">
+      <input id="query" type="search" placeholder="на пр. ање, ост, уќа" aria-label="Збор или завршеток"
+             autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
+      <button type="submit">Барај</button>
+    </form>
+
+    <p id="status" role="status">Се вчитуваат зборовите…</p>
+    <div id="results"></div>
+    <button id="more" type="button" hidden>Прикажи повеќе</button>
+  </main>
+
+  <footer>
+    Зборови од <a href="https://mk.wiktionary.org/">Wiktionary</a> преку
+    <a href="https://kaikki.org/dictionary/Macedonian/">kaikki.org</a> (CC BY-SA) и од Hunspell-mk,
+    © 2016 Dimitrij Mijoski (<a href="data/LICENSE-hunspell-mk.txt">GPL-3.0</a>).
+    <a href="data/SOURCES.txt">Извори</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

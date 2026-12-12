@@ -1,0 +1,14 @@
+Macedonian word lists, built with ../build-words.js (one lowercase word per line, UTF-8).
+
+words-kaikki.txt
+  From Wiktionary (enwiktionary dump 2026-10-01), extracted by Wiktextract / kaikki.org.
+  Licence: CC BY-SA. Credit Wiktionary and kaikki.org.
+  https://kaikki.org/dictionary/Macedonian/words/kaikki.org-dictionary-Macedonian-words.jsonl
+
+words-hunspell.txt
+  Expanded from Hunspell-mk, Copyright (C) 2016 Dimitrij Mijoski, as packaged by wooorm/dictionaries.
+  Licence: GPL-3.0 (see LICENSE-hunspell-mk.txt).
+  https://github.com/wooorm/dictionaries/tree/main/dictionaries/mk
+
+words.txt
+  Both lists merged, without duplicates. Both licences above apply.
