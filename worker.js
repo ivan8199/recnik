@@ -23,10 +23,11 @@ onmessage = async ({ data }) => {
   await ready;
 
   if (data.type === 'search') {
-    matches = words.filter((word) => word.endsWith(data.query));
+    matches = words.filter((word) => data.endings.some((ending) => word.endsWith(ending)));
+    const used = data.endings.filter((ending) => matches.some((word) => word.endsWith(ending)));
     const counts = {};
     for (const word of matches) counts[word.length] = (counts[word.length] || 0) + 1;
-    postMessage({ type: 'results', id: data.id, total: matches.length, counts, words: matches.slice(0, data.limit) });
+    postMessage({ type: 'results', id: data.id, total: matches.length, counts, used, words: matches.slice(0, data.limit) });
   } else if (data.type === 'more' && data.id !== undefined) {
     postMessage({ type: 'more', id: data.id, words: matches.slice(data.offset, data.offset + data.limit) });
   }

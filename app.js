@@ -8,7 +8,8 @@ const more = document.getElementById('more');
 
 const worker = new Worker('worker.js');
 let searchId = 0;
-let query = '';
+let query = ''; // what was typed
+let endings = []; // its Cyrillic readings
 let total = 0;
 let shown = 0;
 let counts = {};
@@ -44,13 +45,9 @@ function search() {
     if (ready) statusLine.textContent = '';
     return;
   }
-  if (/[a-z]/.test(query)) {
-    clear();
-    statusLine.textContent = 'Пишувајте на кирилица.';
-    return;
-  }
+  endings = transliterate(query);
   statusLine.textContent = ready ? 'Се пребарува…' : 'Се вчитуваат зборовите…';
-  worker.postMessage({ type: 'search', id: searchId, query, limit: PAGE });
+  worker.postMessage({ type: 'search', id: searchId, endings, limit: PAGE });
 }
 
 // Words arrive ordered by length, so each length gets one section.
@@ -69,8 +66,9 @@ function append(words) {
     }
     const item = document.createElement('li');
     const ending = document.createElement('mark');
-    ending.textContent = query;
-    item.append(word.slice(0, -query.length), ending);
+    const length = endings.find((e) => word.endsWith(e)).length;
+    ending.textContent = word.slice(-length);
+    item.append(word.slice(0, -length), ending);
     section.lastElementChild.append(item);
   }
   shown += words.length;
@@ -95,9 +93,11 @@ worker.onmessage = ({ data }) => {
       clear();
       total = data.total;
       counts = data.counts;
+      // Name only the readings that found something.
+      const names = (data.used.length ? data.used : endings.slice(0, 1)).map((e) => `„-${e}“`).join(' и ');
       statusLine.textContent = total
-        ? `${format(total)} ${plural(total, 'збор', 'зборови')} на „-${query}“`
-        : `Нема зборови што завршуваат на „-${query}“.`;
+        ? `${format(total)} ${plural(total, 'збор', 'зборови')} на ${names}`
+        : `Нема зборови што завршуваат на ${names}.`;
     }
     append(data.words);
   }

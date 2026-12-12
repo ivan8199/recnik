@@ -10,10 +10,10 @@
 <body>
   <main>
     <h1>Речник на рими</h1>
-    <p class="lead">Внесете збор или завршеток и ќе ги добиете сите зборови што завршуваат така.</p>
+    <p class="lead">Внесете збор или завршеток, на кирилица или латиница, и ќе ги добиете сите зборови што завршуваат така.</p>
 
     <form id="form" role="search">
-      <input id="query" type="search" placeholder="на пр. ање, ост, уќа" aria-label="Збор или завршеток"
+      <input id="query" type="search" placeholder="на пр. ање, ост, kukja" aria-label="Збор или завршеток"
              autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
       <button type="submit">Барај</button>
     </form>
@@ -30,6 +30,7 @@
     <a href="data/SOURCES.txt">Извори</a>
   </footer>
 
+  <script src="translit.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
